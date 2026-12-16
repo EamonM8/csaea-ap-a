@@ -49,4 +49,38 @@ public class ReadFiles {
         s.close();
         return false;
     }
-}
+
+    public static int countTokensLongerThan(String filename, int minlength) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        int count = 0;
+
+        while (s.hasNext()) {
+            String token =s.next(); //read the line and doesnt return anything
+            if (s.next().length() > minlength) {
+                count++;
+            }
+        }
+        s.close();
+        System.out.println(count);
+        return count;
+    }
+
+    public static String topStudent(String filename) throws IOException {
+    Scanner s = new Scanner(new File(filename));
+    String topStudent = "";
+    int bestScore = 0;
+
+    while (s.hasNext()) {
+        String name = s.next();
+        int score = s.nextInt();
+
+        if (score > bestScore) {
+            bestScore = score;
+            topStudent = name;
+        }
+    }
+    s.close();
+    return topStudent;
+  }
+
+}  
