@@ -1,7 +1,7 @@
 import java.io.File;
 import java.io.IOException;
 import java.util.Scanner;
-//import java.util.ArrayLists;
+import java.util.ArrayList;
 import java.io.IOException;
 
 public class ReadFiles {
@@ -83,4 +83,58 @@ public class ReadFiles {
     return topStudent;
   }
 
+    public static void printRecords(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        while (s.hasNext()) {
+            String line = s.nextLine(); //store the whole line as one string
+            String[] parts = line.split(" "); // Split at each space {"Ada", 92}
+
+            String name = parts[0];
+            int score = Integer.parseInt(parts[1]);
+            System.out.println(name + " -> " + (score + 3) + " with curve");
+        }
+        s.close();
+
+    }
+
+    // read the file all once, work with the list after that
+    // Return an arraylist of all the scores
+     public static ArrayList<Integer> readScores(String filename) throws IOException{
+            Scanner s = new Scanner(new File(filename));
+            ArrayList<Integer> scores = new ArrayList<Integer>();
+            while (s.hasNext()){
+                s.next();
+                scores.add(s.nextInt());
+            }
+            s.close();
+            System.out.println(scores);
+            return scores;
+
+    }
+
+    // create helper function
+    public static double averageScore(ArrayList<Integer> scores){
+        int sum = 0;
+        for (int score : scores){
+            sum += score;
+        }
+        return (double) sum / scores.size();
+    }
+    // checkpoint 3
+    // Write passing(String filename, int cutoff) that returns a new arraylist that includes every name with a score >= cutoff
+    // hasNext(), next(), nextInt(), building a new list
+    public static ArrayList<String> passing(String filename, int cutoff) throws IOException{
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> passers = new ArrayList<String>();
+
+        while (s.hasNext()){
+            String name = s.next();
+            int score = s.nextInt();
+            if (score >= cutoff) {
+                passers.add(name);
+            }
+        }
+        s.close();
+        return passers;
+    }
 }  

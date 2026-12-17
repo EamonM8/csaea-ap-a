@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.util.ArrayList;
 public class ReadFilesTester {
 
 
@@ -11,6 +12,8 @@ public static void main(String[] args) throws IOException{
     // ReadFiles.countTokensLongerThan("lorem.txt", 3);
 
     System.out.println(ReadFiles.topStudent("grades.txt"));
+    ArrayList<Integer> scores = ReadFiles.readScores("grades.txt");
+    System.out.println(ReadFiles.averageScore(scores));
 }
   /* ===== CHECKPOINT 3: Max Tracking =====
      * CHALLENGE:
